@@ -1,0 +1,6 @@
+Bài 1: Tự bật Server, dùng Client truy cập ( trình duyệt Chrome)
+
+1. Mô hình Client - Server
+ - Server: Là chương trình đang chạy ở một địa chỉ, mở cổng và chờ yêu cầu
+ - Client: gửi yêu cầu tới server và nhận kết quả
+
