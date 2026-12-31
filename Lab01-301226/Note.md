@@ -2,16 +2,41 @@
 
 ## 1. Mô hình Client - Server
 
-- **Server**: Chương trình chạy ở một địa chỉ, mở cổng và chờ yêu cầu (`127.0.0.1:8000`).
-- **Client**: Gửi yêu cầu tới server và nhận kết quả (trình duyệt Chrome).
+- **Client** gửi yêu cầu đến server và nhận phản hồi.
+- **Server** tiếp nhận yêu cầu từ client, xử lý và trả kết quả.
 
-## 2. Cách chạy và kiểm tra
+## 2. Mục tiêu bài tập
 
-1. Chạy server:
+Khởi động HTTP server bằng Python và quan sát cách trình duyệt gửi yêu cầu, nhận phản hồi.
 
-   ```powershell
-   python Lab01-301226/app.py
-   ```
+## 3. Cách chạy và kiểm thử
 
-2. Mở `http://127.0.0.1:8000` trên Chrome → hiện `Server xin chao :))`, terminal in log `GET / HTTP/1.1` kèm mã `200`.
-3. Nhấn `Ctrl + C` ở terminal để tắt server → tải lại Chrome sẽ mất kết nối.
+### 3.1. Cách chạy
+
+Mở PowerShell tại thư mục gốc của repo và chạy lệnh sau.
+
+```powershell
+python Lab01-301226/app.py
+```
+
+Giữ terminal mở. Server lắng nghe tại `http://127.0.0.1:8000`.
+
+### 3.2. Kiểm thử
+
+Trên Chrome, thêm từng đường dẫn vào sau `http://127.0.0.1:8000`. Đối chiếu mã HTTP trong terminal và nội dung trên Chrome.
+
+| Thao tác | Mã HTTP mong đợi | Kết quả mong đợi |
+| --- | --- | --- |
+| Mở `/` | `200` | `Server xin chao :))` |
+| Mở `/abc` | `200` | Vẫn hiện `Server xin chao :))` |
+| Nhấn `Ctrl+C` ở terminal rồi tải lại trang | Không có | Chrome báo lỗi kết nối |
+
+## 4. Kết quả đạt được
+
+- Xác định địa chỉ IP và cổng server đang lắng nghe.
+- Đọc yêu cầu `GET` và mã phản hồi `200` trong log.
+- Nhận biết lỗi kết nối khi server dừng.
+
+## 5. Hạn chế
+
+- Server trả cùng một lời chào cho mọi đường dẫn, kể cả `/abc`.
