@@ -1,5 +1,7 @@
 {
     "files.exclude": {
-        "**/*.exe": true
+        "**/*.exe": true,
+        "**/__pycache__": true,
+        "**/*.pyc": true
     }
 }
